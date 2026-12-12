@@ -298,64 +298,100 @@
   }
 
   /* ── SCRATCH ── */
-  #scratch-section {
-    background: var(--bg-dark);
-    text-align: center;
-    padding: 12px 32px 44px;
-    position: relative;
-  }
-  .scratch-label {
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-size: 1rem;
-    color: var(--text-muted);
-    margin-bottom: 14px;
-  }
-  .scratch-wrapper {
-    position: relative;
-    width: 280px; height: 110px;
-    margin: 0 auto;
-    border-radius: 12px;
-    overflow: visible;
-    box-shadow: 0 8px 30px rgba(201,168,76,0.28);
-    touch-action: none;
-  }
-  .scratch-inner {
-    position: relative;
-    width: 100%; height: 100%;
-    border-radius: 12px;
-    overflow: hidden;
-  }
-  .scratch-reveal {
-    position: absolute; inset: 0;
-    background: linear-gradient(135deg, #1a0d00, #2a1800);
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    gap: 4px;
-    border-radius: 12px;
-  }
-  .scratch-reveal-date {
-    font-family: 'Cinzel', serif;
-    font-size: 1.35rem;
-    font-weight: 700;
-    color: var(--gold-light);
-    letter-spacing: 2px;
-    text-shadow: 0 0 20px rgba(232,201,122,0.6);
-  }
-  .scratch-reveal-sub {
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-size: 0.85rem;
-    color: var(--gold);
-    opacity: 0.8;
-  }
-  #scratchCanvas {
-    position: absolute; inset: 0;
-    border-radius: 12px;
-    cursor: crosshair;
-    touch-action: none;
-    display: block;
-  }
+  
+#scratch-section {
+  background: var(--bg-dark);
+  text-align: center;
+  padding: 12px 20px 44px;
+  position: relative;
+}
+
+.scratch-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.photo-scratch-item {
+  margin: 0 auto 30px;
+  width: 280px;
+  max-width: 100%;
+}
+
+.scratch-wrapper {
+  position: relative;
+  width: 100%;
+  height: 190px;
+  margin: 0 auto;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(201,168,76,0.28);
+}
+
+.scratch-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.scratch-reveal {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #1a0d00, #2a1800);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-radius: 12px;
+}
+
+.scratch-reveal img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.scratch-reveal-date {
+  font-family: 'Cinzel', serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  letter-spacing: 2px;
+}
+
+.scratch-reveal-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--gold);
+}
+
+.scratchCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  cursor: crosshair;
+  touch-action: none;
+  display: block;
+  z-index: 2;
+}
+
+.scratch-caption {
+  color: var(--gold);
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  margin-top: 10px;
+  font-size: 0.95rem;
+}
+
 
   /* ── SPARKLES ── */
   .sparkle {
@@ -804,21 +840,46 @@
   </section>
 
   <!-- SCRATCH TO REVEAL -->
-  <section id="scratch-section">
-    <p class="scratch-label fade-in">Scratch to Reveal</p>
-    <div class="scratch-wrapper fade-in" id="scratchWrapper">
+ 
+<!-- SCRATCH TO REVEAL -->
+<section id="scratch-section">
+
+  <p class="scratch-label fade-in">
+    Scratch to Reveal Our Special Moments
+  </p>
+
+  <!-- CARD 1: WEDDING DATE -->
+  <div class="photo-scratch-item fade-in">
+    <div class="scratch-wrapper">
       <div class="scratch-inner">
         <div class="scratch-reveal">
           <div class="scratch-reveal-date">11th Feb 2027</div>
-          <div class="scratch-reveal-sub">💍 Wedding Day </div>
+          <div class="scratch-reveal-sub">💍 Wedding Day</div>
         </div>
-        <canvas id="scratchCanvas"></canvas>
+        <canvas class="scratchCanvas"></canvas>
       </div>
     </div>
-  </section>
+    <p class="scratch-caption">✦ Our Special Day ✦</p>
+  </div>
+
+  <!-- CARD 2: PHOTO -->
+  <div class="photo-scratch-item fade-in">
+    <div class="scratch-wrapper">
+      <div class="scratch-inner">
+        <div class="scratch-reveal">
+          <img src="photo.jpeg" alt="Wedding memory">
+        </div>
+        <canvas class="scratchCanvas"></canvas>
+      </div>
+    </div>
+    <p class="scratch-caption">✦ Forever Together ✦</p>
+  </div>
+
+</section>
+
 
   <!-- EVENTS TIMELINE -->
-  <section id="events-section">
+   <section id="events-section">
     <p class="section-eyebrow fade-in">Wedding Celebrations</p>
     <div class="section-script-title fade-in">The Functions</div>
    
@@ -935,145 +996,132 @@ function initScrollFade() {
 }
 
 // ── REAL CANVAS SCRATCH ──
+
 function initScratch() {
-  const canvas = document.getElementById('scratchCanvas');
-  const wrapper = document.getElementById('scratchWrapper');
-  const W = wrapper.offsetWidth;
-  const H = wrapper.offsetHeight;
-  canvas.width = W;
-  canvas.height = H;
+  const canvases = document.querySelectorAll('.scratchCanvas');
 
-  const ctx = canvas.getContext('2d');
+  canvases.forEach(canvas => {
+    const wrapper = canvas.closest('.scratch-inner');
+    const W = wrapper.clientWidth;
+    const H = wrapper.clientHeight;
 
-  // Draw the gold scratch-off layer
-  const grad = ctx.createLinearGradient(0, 0, W, H);
-  grad.addColorStop(0, '#c9a84c');
-  grad.addColorStop(0.3, '#e8c97a');
-  grad.addColorStop(0.6, '#8a6820');
-  grad.addColorStop(1, '#c9a84c');
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, W, H);
+    canvas.width = W;
+    canvas.height = H;
 
-  // Draw "Scratch Here" text
-  ctx.fillStyle = 'rgba(0,0,0,0.5)';
-  ctx.font = 'bold 11px Cinzel, serif';
-  ctx.textAlign = 'center';
-  ctx.letterSpacing = '3px';
-  ctx.fillText('✦  SCRATCH HERE  ✦', W / 2, H / 2 + 4);
+    const ctx = canvas.getContext('2d');
 
-  ctx.globalCompositeOperation = 'destination-out';
+    // Golden scratch layer
+    const grad = ctx.createLinearGradient(0, 0, W, H);
+    grad.addColorStop(0, '#c9a84c');
+    grad.addColorStop(0.3, '#e8c97a');
+    grad.addColorStop(0.6, '#8a6820');
+    grad.addColorStop(1, '#c9a84c');
 
-  let isDrawing = false;
-  let totalScratched = 0;
-  let revealed = false;
-  const SCRATCH_RADIUS = 22;
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
 
-  function getPos(e) {
-    const rect = canvas.getBoundingClientRect();
-    const scaleX = canvas.width / rect.width;
-    const scaleY = canvas.height / rect.height;
-    if (e.touches) {
+    // Scratch text
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = 'rgba(0,0,0,0.65)';
+    ctx.font = 'bold 12px Cinzel, serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('✦ SCRATCH TO REVEAL ✦', W / 2, H / 2);
+
+    ctx.globalCompositeOperation = 'destination-out';
+
+    let drawing = false;
+    let revealed = false;
+    let moves = 0;
+
+    const radius = 23;
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+
       return {
-        x: (e.touches[0].clientX - rect.left) * scaleX,
-        y: (e.touches[0].clientY - rect.top) * scaleY
+        x: (e.clientX - rect.left) * canvas.width / rect.width,
+        y: (e.clientY - rect.top) * canvas.height / rect.height
       };
     }
-    return {
-      x: (e.clientX - rect.left) * scaleX,
-      y: (e.clientY - rect.top) * scaleY
-    };
-  }
 
-  function scratch(x, y) {
-    ctx.beginPath();
-    ctx.arc(x, y, SCRATCH_RADIUS, 0, Math.PI * 2);
-    ctx.fill();
-    totalScratched++;
-    if (totalScratched > 30 && !revealed) checkReveal();
-  }
+    function scratch(e) {
+      if (revealed) return;
 
-  function checkReveal() {
-    const imageData = ctx.getImageData(0, 0, W, H);
-    const pixels = imageData.data;
-    let transparent = 0;
-    for (let i = 3; i < pixels.length; i += 4) {
-      if (pixels[i] < 128) transparent++;
+      const p = getPos(e);
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
+      ctx.fill();
+
+      moves++;
+
+      if (moves % 10 === 0) checkReveal();
     }
-    const pct = transparent / (pixels.length / 4);
-    if (pct > 0.45) {
-      revealed = true;
-      // Fade out canvas
-      canvas.style.transition = 'opacity 0.6s ease';
-      canvas.style.opacity = '0';
-      setTimeout(() => { canvas.style.display = 'none'; }, 600);
-      // Burst sparkles!
-      burstSparkles();
-    }
-  }
 
-  canvas.addEventListener('mousedown', (e) => { isDrawing = true; scratch(...Object.values(getPos(e))); });
-  canvas.addEventListener('mousemove', (e) => { if (isDrawing) scratch(...Object.values(getPos(e))); });
-  canvas.addEventListener('mouseup', () => isDrawing = false);
-  canvas.addEventListener('mouseleave', () => isDrawing = false);
-  canvas.addEventListener('touchstart', (e) => { e.preventDefault(); isDrawing = true; const p = getPos(e); scratch(p.x, p.y); }, { passive: false });
-  canvas.addEventListener('touchmove', (e) => { e.preventDefault(); if (isDrawing) { const p = getPos(e); scratch(p.x, p.y); } }, { passive: false });
-  canvas.addEventListener('touchend', () => isDrawing = false);
+    function checkReveal() {
+      if (revealed) return;
+
+      const pixels = ctx.getImageData(0, 0, W, H).data;
+      let transparent = 0;
+
+      for (let i = 3; i < pixels.length; i += 4) {
+        if (pixels[i] < 128) transparent++;
+      }
+
+      const percentage = transparent / (pixels.length / 4);
+
+      if (percentage > 0.40) {
+        revealed = true;
+
+        canvas.style.transition = 'opacity 0.7s ease';
+        canvas.style.opacity = '0';
+
+        setTimeout(() => {
+          canvas.style.display = 'none';
+        }, 700);
+
+        const item = canvas.closest('.photo-scratch-item');
+
+        // Sparkles around the individual card
+        burstPhotoSparkles(item);
+      }
+    }
+
+    canvas.addEventListener('pointerdown', e => {
+      if (revealed) return;
+
+      e.preventDefault();
+      drawing = true;
+      canvas.setPointerCapture(e.pointerId);
+      scratch(e);
+    });
+
+    canvas.addEventListener('pointermove', e => {
+      if (!drawing || revealed) return;
+
+      e.preventDefault();
+      scratch(e);
+    });
+
+    canvas.addEventListener('pointerup', e => {
+      drawing = false;
+      checkReveal();
+
+      if (canvas.hasPointerCapture(e.pointerId)) {
+        canvas.releasePointerCapture(e.pointerId);
+      }
+    });
+
+    canvas.addEventListener('pointercancel', () => {
+      drawing = false;
+    });
+  });
 }
 
-// ── SPARKLE BURST ──
-function burstSparkles() {
-  const section = document.getElementById('scratch-section');
-  const wrapper = document.getElementById('scratchWrapper');
-  const wRect = wrapper.getBoundingClientRect();
-  const sRect = section.getBoundingClientRect();
-  const cx = wRect.left - sRect.left + wRect.width / 2;
-  const cy = wRect.top - sRect.top + wRect.height / 2;
+// Initialize after page loads
+window.addEventListener('load', initScratch);
 
-  const stars = ['✦', '✧', '★', '💫', '✨', '🌟', '💛'];
-  const colors = ['#e8c97a','#c9a84c','#fff8dc','#ffe066','#ffd700'];
-
-  // Dot particles
-  for (let i = 0; i < 28; i++) {
-    const el = document.createElement('div');
-    el.className = 'sparkle';
-    const angle = (i / 28) * 360;
-    const dist = 50 + Math.random() * 90;
-    const tx = Math.cos(angle * Math.PI / 180) * dist + 'px';
-    const ty = Math.sin(angle * Math.PI / 180) * dist + 'px';
-    const size = 4 + Math.random() * 7;
-    el.style.cssText = `
-      left: ${cx}px; top: ${cy}px;
-      width: ${size}px; height: ${size}px;
-      background: ${colors[Math.floor(Math.random() * colors.length)]};
-      --tx: ${tx}; --ty: ${ty};
-      animation-delay: ${Math.random() * 0.2}s;
-      animation-duration: ${0.7 + Math.random() * 0.5}s;
-    `;
-    section.appendChild(el);
-    el.addEventListener('animationend', () => el.remove());
-  }
-
-  // Star/emoji burst
-  for (let i = 0; i < 16; i++) {
-    const el = document.createElement('div');
-    el.className = 'sparkle-star';
-    const angle = Math.random() * 360;
-    const dist = 40 + Math.random() * 110;
-    const tx = Math.cos(angle * Math.PI / 180) * dist + 'px';
-    const ty = Math.sin(angle * Math.PI / 180) * dist + 'px';
-    const rot = (-180 + Math.random() * 360) + 'deg';
-    el.textContent = stars[Math.floor(Math.random() * stars.length)];
-    el.style.cssText = `
-      left: ${cx}px; top: ${cy}px;
-      --tx: ${tx}; --ty: ${ty}; --rot: ${rot};
-      animation-delay: ${Math.random() * 0.3}s;
-      animation-duration: ${0.9 + Math.random() * 0.6}s;
-      font-size: ${0.8 + Math.random() * 0.8}rem;
-    `;
-    section.appendChild(el);
-    el.addEventListener('animationend', () => el.remove());
-  }
-}
 
 let musicOn = false;
 
